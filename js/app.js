@@ -156,7 +156,7 @@ V.splash = () => ({
 V.onb = i => {
   const o = ONB[i];
   return {
-    cls: 'onb noPad', html: `<button class="skip" onclick="reset('roles')">تخطي</button><div class="ph">${img(o.img, 900, 1400)}</div>
+    cls: 'onb noPad', html: `<button class="skip" onclick="reset('roles')">تخطي</button><div class="ph"><img src="https://images.unsplash.com/photo-${o.img}?auto=format&w=1400&q=70" style="object-position:${o.pos||'50% 50%'}" alt=""></div>
     <div class="cnt"><span class="chip" style="background:rgba(34,195,195,.18);color:#9ff1ee">${I('shield')}مقدمو خدمة مرخّصون</span><h1>${o.t}</h1><p>${o.s}</p>
     <div class="dots">${ONB.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
     <button class="btn block" onclick="${i < 2 ? `go('onb',${i + 1},{replace:true})` : `reset('roles')`}"><span class="shine"></span>${i < 2 ? 'التالي' : 'ابدأ الآن'}</button></div>`
