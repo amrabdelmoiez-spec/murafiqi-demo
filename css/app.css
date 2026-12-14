@@ -464,3 +464,5 @@ img{display:block;max-width:100%}
 .medi .ico{color:var(--t6);width:18px;height:18px;margin-top:3px}
 .imgFb{background:linear-gradient(135deg,#bdf0ec,#14a3a8)}
 .leaflet-tile.lt{filter:saturate(.72) brightness(1.04) contrast(.96)}
+.leaflet-tile.dk{filter:sepia(.5) hue-rotate(140deg) saturate(1.7) brightness(.8) contrast(1.05)}
+.pv .sheet .row{background:none;box-shadow:none;color:var(--ink)}.pv .sheet .row small{color:var(--mut)}.pv .sheet .row .im{background:var(--t1);color:var(--t6)}

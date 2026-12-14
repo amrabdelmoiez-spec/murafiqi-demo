@@ -102,7 +102,7 @@ function mkMap(el, center, zoom = 14, dark = false, opts = {}) {
   const m = L.map(el, { zoomControl: false, attributionControl: true, ...opts }).setView([center.lat, center.lng], zoom);
   if (dark) {
     const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-    L.tileLayer(E + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, attribution: '© Esri' }).addTo(m);
+    L.tileLayer(E + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, className: 'dk', attribution: '© Esri' }).addTo(m);
     L.tileLayer(E + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
   } else {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'lt', attribution: '© OpenStreetMap' }).addTo(m);
