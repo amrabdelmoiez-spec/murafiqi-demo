@@ -100,7 +100,13 @@ function hearts(n = 14) { for (let i = 0; i < n; i++) { const h = document.creat
 /* ---------- maps ---------- */
 function mkMap(el, center, zoom = 14, dark = false, opts = {}) {
   const m = L.map(el, { zoomControl: false, attributionControl: true, ...opts }).setView([center.lat, center.lng], zoom);
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/${dark ? 'dark_all' : 'voyager'}/{z}/{x}/{y}{r}.png`, { maxZoom: 19, subdomains: 'abcd', attribution: '© OpenStreetMap © CARTO' }).addTo(m);
+  if (dark) {
+    const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    L.tileLayer(E + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16, attribution: '© Esri' }).addTo(m);
+    L.tileLayer(E + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, maxNativeZoom: 16 }).addTo(m);
+  } else {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'lt', attribution: '© OpenStreetMap' }).addTo(m);
+  }
   m.attributionControl.setPrefix(false);
   maps.push(m); setTimeout(() => m.invalidateSize(), 200); return m;
 }
@@ -173,7 +179,7 @@ V.roles = () => ({
 });
 
 V.auth = () => ({
-  cls: 'auth noPad', html: `<div class="top">${img('1676281050264-178eff38874a', 900, 700)}<img class="wm" src="img/wordmark-white.png" alt=""></div>
+  cls: 'auth noPad', html: `<div class="top">${img('1765896387398-1e1ae8d2eb85', 900, 700)}<img class="wm" src="img/wordmark-white.png" alt=""></div>
   <div class="frm"><h2>أهلاً فيك 👋</h2><p class="note">سجّل دخولك برقم موبايلك، وبنبعتلك رمز تحقق.</p>
   <label class="field"><span class="cc">+962</span><input id="ph" inputmode="tel" value="79 123 4567"></label>
   <button class="btn block" onclick="go('otp')"><span class="shine"></span>إرسال رمز التحقق</button>
@@ -181,7 +187,7 @@ V.auth = () => ({
 });
 
 V.otp = () => ({
-  cls: 'auth noPad', html: `${bar('رمز التحقق')}<div class="frm"><h2>أدخل الرمز</h2><p class="note">بعتنا رمز من 4 أرقام على الرقم <b dir="ltr">+962 79 123 4567</b></p>
+  cls: 'auth noPad', html: `${bar('رمز التحقق')}<div class="frm"><h2>أدخل الرمز</h2><p class="note">بعتنا رمز من 4 أرقام على الرقم <bdi dir="ltr" style="font-weight:700">+962 79 123 4567</bdi></p>
   <div class="otp">${[4, 8, 2, 6].map(n => `<input maxlength="1" value="${n}">`).join('')}</div>
   <button class="btn block" onclick="reset('home')">تأكيد والدخول</button><p class="note" style="text-align:center;margin-top:14px">إعادة الإرسال بعد 0:45</p></div>`
 });
