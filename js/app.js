@@ -281,7 +281,7 @@ V.book = () => {
   if (st === 2) {
     const dn = ['اليوم', 'غداً', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], dd = new Date();
     body = `<div style="height:10px"></div><div class="seg"><button class="${b.when === 'now' ? 'on' : ''}" onclick="S.b.when='now';go('book',0,{replace:true})">${p.online ? 'الآن (خلال ~' + p.eta + ' د)' : 'الآن'}</button><button class="${b.when === 'later' ? 'on' : ''}" onclick="S.b.when='later';go('book',0,{replace:true})">جدولة موعد</button></div>
-    ${b.when === 'now' ? `<div class="card" style="text-align:center"><div style="width:84px;height:84px;margin:6px auto 12px;border-radius:26px;background:var(--t1);display:grid;place-items:center;color:var(--t6)">${I('bolt').replace('class="ico', 'style="width:40px;height:40px" class="ico')}</div><b style="font-size:17px">زيارة فورية</b><p>${p.online ? `${p.name} متاح الآن وبيوصلك خلال ~${p.eta} دقيقة تقريباً.` : 'بنبعت طلبك لأقرب مقدم خدمة متاح.'}</p></div>` :
+    ${b.when === 'now' ? `<div class="card" style="text-align:center"><div style="width:84px;height:84px;margin:6px auto 12px;border-radius:26px;background:var(--t1);display:grid;place-items:center;color:var(--t6)">${I('bolt').replace('class="ico', 'style="width:40px;height:40px" class="ico')}</div><b style="font-size:17px">زيارة فورية</b><p>${p.online ? `${p.name} ${p.female ? 'متاحة الآن وبتوصلك' : 'متاح الآن وبيوصلك'} خلال ~${p.eta} دقيقة تقريباً.` : 'بنبعت طلبك لأقرب مقدم خدمة متاح.'}</p></div>` :
         `<div class="days">${dn.map((d, i) => { const x = new Date(dd); x.setDate(dd.getDate() + i); return `<button class="day ${b.day === i ? 'on' : ''}" onclick="S.b.day=${i};go('book',0,{replace:true})">${d}<b>${x.getDate()}</b></button>`; }).join('')}</div>
         <div class="times">${['08:00', '09:30', '11:00', '12:30', '14:00', '15:30', '17:00', '18:30', '20:00', '21:30'].map((t, i) => `<button class="time ${b.time === t ? 'on' : ''} ${[1, 4].includes(i) && b.day === 0 ? 'x' : ''}" onclick="S.b.time='${t}';go('book',0,{replace:true})">${t}</button>`).join('')}</div>
         <div class="card" style="margin-top:14px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="font-size:14px">تكرار الزيارة</b><p style="font-size:12px">مثلاً جلسة كل يوم أحد وأربعاء لمدة شهر</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div></div>`}`;
@@ -290,7 +290,7 @@ V.book = () => {
     <div class="sec"><h4>العنوان</h4><a onclick="toast('تعديل العنوان على الخريطة','pin')">تعديل</a></div>
     <div class="card"><div class="miniMap"><div class="lmap" id="bm"></div></div><b style="font-size:14px">${I('home').replace('class="ico', 'style="width:16px;height:16px;vertical-align:-3px" class="ico')} البيت</b><p style="font-size:12.5px">${HOME.addr}</p></div>
     <div class="card"><h5>ملاحظات لمقدم الخدمة</h5><textarea class="ta" placeholder="مثلاً: الوالدة عندها جرح بالقدم من السكري، والجرس الثاني على اليمين" oninput="S.b.notes=this.value">${b.notes}</textarea>
-    <button class="upl" style="margin-top:10px" onclick="this.innerHTML='${I('check')}<span>تم إرفاق: وصفة الطبيب.jpg</span>'">${I('upload')}<span>إرفاق وصفة طبية أو تقرير أو صورة (اختياري)</span></button>
+    <button class="upl" style="margin-top:10px" onclick="attachRx(this)">${I('upload')}<span>إرفاق وصفة طبية أو تقرير أو صورة (اختياري)</span></button>
     <div style="display:flex;align-items:center;gap:10px;margin-top:14px"><div style="flex:1"><b style="font-size:14px">أفضّل مقدمة خدمة أنثى</b><p style="font-size:12px">بنراعي تفضيلك قدر الإمكان</p></div><button class="toggle ${b.fem ? 'on' : ''}" onclick="S.b.fem=!S.b.fem;this.classList.toggle('on')"></button></div></div>`;
   if (st === 4) body = `<div class="sec" style="padding-top:12px"><h4>طريقة الدفع</h4></div><div class="list">${PAYS.map(x => `<button class="opt ${b.pay === x.id ? 'on' : ''}" onclick="S.b.pay='${x.id}';go('book',0,{replace:true})"><i class="rd"></i><div class="im" style="width:42px;height:42px;border-radius:13px;background:var(--t1);display:grid;place-items:center;color:var(--t6)">${I(x.ico)}</div><div style="flex:1"><b>${x.name}</b><small>${x.sub}</small></div></button>`).join('')}</div>
     <div class="card sum"><h5>${I('file')}ملخص الطلب</h5><div class="row" style="box-shadow:none;padding:0 0 10px;margin:0"><div class="im" style="width:48px;height:48px">${img(p.img, 120, 120)}</div><div><b>${p.name}</b><small>${b.when === 'now' ? 'زيارة فورية' : 'موعد مجدول ' + b.time} • ${FAMILY.find(f => f.id === b.fam).name}</small></div></div>
@@ -305,6 +305,7 @@ V.book = () => {
     after: () => { if (st === 3) { const m = mkMap('bm', HOME, 16, false, { dragging: false, scrollWheelZoom: false }); L.marker([HOME.lat, HOME.lng], { icon: homeIcon() }).addTo(m); } }
   };
 };
+function attachRx(b, t = 'تم إرفاق: وصفة الطبيب.jpg') { b.innerHTML = I('check') + '<span>' + t + '</span>'; b.classList.add('done'); toast('تم إرفاق الملف', 'file'); }
 function togSvc(id) { const a = S.b.svcs; const i = a.indexOf(id); if (i > -1) { if (a.length > 1) a.splice(i, 1); } else a.push(id); go('book', 0, { replace: true }); }
 
 /* ---------- matching ---------- */
@@ -482,7 +483,7 @@ function pvStep() {
   sheet(`<h3 style="margin-bottom:12px">تقرير الزيارة</h3><div class="vit">${[['ضغط الدم', '130/80'], ['السكر', '162'], ['الحرارة', '36.8'], ['النبض', '78']].map(v => `<div><small>${v[0]}</small><input class="inp" style="margin-top:6px;height:40px" value="${v[1]}"></div>`).join('')}</div>
   <div class="card" style="margin:12px 0;padding:12px">${['تنظيف الجرح وتغيير الضماد', 'قياس السكر', 'تثقيف العائلة عن العناية بالجرح'].map(t => `<div class="svc"><div class="t">${t}</div><span style="color:var(--ok)">${I('check')}</span></div>`).join('')}</div>
   <textarea class="ta" placeholder="ملاحظات للعائلة والطبيب">يُنصح بالمتابعة بعد يومين وقياس السكر صباحاً.</textarea>
-  <button class="upl" style="margin:10px 0" onclick="this.innerHTML='${I('check')}<span>تم إرفاق صورتين للجرح</span>'">${I('upload')}<span>إرفاق صور قبل/بعد</span></button>
+  <button class="upl" style="margin:10px 0" onclick="attachRx(this,'تم إرفاق صورتين للجرح')">${I('upload')}<span>إرفاق صور قبل/بعد</span></button>
   <button class="btn block" onclick="closeSheet();hearts(8);toast('تم إنهاء الزيارة • +16 ${JD} لمحفظتك','wallet');later(()=>reset('pvHome'),1600)"><span class="shine"></span>إرسال التقرير وإنهاء الزيارة</button>`);
 }
 V.pvSched = () => ({
